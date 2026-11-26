@@ -1,0 +1,63 @@
+body {
+    text-align: center;
+    background-color: black;
+    color:white;
+}
+
+header {
+    display: flex;
+    background-color: gray;
+    color: white;
+    justify-content: space-around;
+}
+
+
+.mode-clair {
+    background-color: white;
+    transition: 3s;
+    color: black;
+}
+
+.movie-list {
+    display : flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    border: 2px;
+    border-radius: 2px;
+}
+
+
+.movie-list img {
+    padding: 10px;
+    justify-content: center;
+}
+
+.recherche-container {
+    position: relative;
+    width: 300px;
+}
+
+#recherche {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.resultats-recherche {
+    position: absolute;
+    width: 100%;
+    background: white;
+    border: 1px solid #ccc;
+    z-index: 100;
+}
+
+.resultats-recherche a {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    color: black;
+}
+
+.resultats-recherche a:hover {
+    background-color: #eee;
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- lodash -->
+<script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+<!-- JQuery -->
+<script src="https://code.jquery.com/jquery-4.1.0.js" integrity="sha256-P4IlcYIfOn3YB0zga4ZJhrt/OdwjOrKSQsdxQykVcM4="
+    crossorigin="anonymous"></script>
+<!-- Axios -->
+<script src="
+https://cdn.jsdelivr.net/npm/axios@1.21.1/dist/axios.min.js
+"></script>
+<script type="text/javascript" src="cinema.js" defer></script>
+<link rel="stylesheet" href="cinema.css" />
+
+<head>
+    <meta charset="utf-8" />
+    <title> cineflix </title>
+</head>
+
+
+<body>
+    <header>
+        <section>
+            <fieldset class="search_fieldset">
+                <legend>home</legend>
+                <input type="text" id="searchInput" placeholder="Enter movie title" />
+                <button id="searchButton">Search</button>
+            </fieldset>
+        </section>
+        <section>
+            <button><a href="search.html">search a movie</a></button>
+            <button><a href="movie.html">movie rewiews</a></button>
+        </section>
+        <div class="menu">
+            <button class="button">
+                <p>changer le theme</p>
+            </button>
+            <div id="sous-button">
+                <button>mode sombre</button>
+            </div>
+        </div>
+    </header>
+    <h2>rechercher un film</h2>
+
+    <!-- Barre de recherche -->
+    <div class="recherche-container">
+
+        <input type="text" id="recherche" placeholder="Rechercher un film...">
+
+        <div class="resultats-recherche">
+        </div>
+
+    </div>
+
+    <!-- Filtre par catégorie -->
+    <select id="categorie">
+        <option value="">Toutes les catégories</option>
+        <option value="">action</option>
+        <option value="">comedie</option>
+        <option value="">horreur</option>
+    </select>
+
+    <!-- Tri par date -->
+    <select id="tri">
+        <option value="desc">Plus récent</option>
+        <option value="asc">Plus ancien</option>
+    </select>
+
+    <!-- Tableau des projets -->
+    <table>
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Catégorie</th>
+                <th>Date de fin</th>
+            </tr>
+        </thead>
+
+        <tbody id="listeProjets">
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div id="pagination"></div>
+
+</body>
