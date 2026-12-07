@@ -11,6 +11,9 @@ header {
     justify-content: space-around;
 }
 
+section {
+    width: 100%;
+}
 
 .mode-clair {
     background-color: white;
@@ -49,6 +52,7 @@ header {
     background: white;
     border: 1px solid #ccc;
     z-index: 100;
+    color:black;
 }
 
 .resultats-recherche a {

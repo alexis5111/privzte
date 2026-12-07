@@ -20,24 +20,21 @@ https://cdn.jsdelivr.net/npm/axios@1.21.1/dist/axios.min.js
 <body>
     <header>
         <section>
-            <fieldset class="search_fieldset">
-                <legend>Search for a movie</legend>
-                <input type="text" id="searchInput" placeholder="Enter movie title" />
-                <button id="searchButton">Search</button>
-            </fieldset>
+            <img src="logo.webp" width="15%" padding="0px">
         </section>
         <section>
-            <button><a href="search.html">search a movie</a></button>
-            <button><a href="movie.html">movie rewiews</a></button>
+            <button onclick="changerPage('index.html')">Accueil</button>
+            <button onclick="changerPage('search.html')">Recherche</button>
+            <button onclick="changerPage('movie.html')">Films</button>
         </section>
-        <div class="menu">
+        <section class="menu">
             <button class="button">
                 <p>changer le theme</p>
             </button>
             <div id="sous-button">
                 <button >mode clair</button>
             </div>
-        </div>
+        </section>
     </header>
     <div id="container">
         <h1>CineFlix</h1>
@@ -47,7 +44,7 @@ https://cdn.jsdelivr.net/npm/axios@1.21.1/dist/axios.min.js
     <h2>Best Movies of the Year</h2>
     <div class="movie-list" id="movieList">
 </div>
-    <button id="">show more</button>
+    <button id="more">show more</button>
 </body>
 
 </html>

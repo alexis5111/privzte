@@ -4,78 +4,12 @@ function changeThemeDark() {
     body.classList.toggle('mode-clair');
 }
 
+// changer de page
+function changerPage(page) {
+    window.location.href = page;
+}
 
-$(document).ready(function() {
-
-    // MENU DEROULANT
-
-    $(".sous-button").hide();
-
-    $(".button").mouseenter(function() {
-        $(".sous-button").stop(true, true).slideDown(300);
-    });
-
-    $(".menu").mouseleave(function() {
-        $(".sous-button").stop(true, true).slideUp(300);
-    });
-
-
-    // BARRE DE RECHERCHE
-
-    $(".resultats-recherche").hide();
-
-    // Afficher les résultats au clic
-    $("#recherche").focus(function() {
-        $(".resultats-recherche").stop(true, true).slideDown(300);
-    });
-
-    // Filtrer les résultats pendant la saisie
-    $("#recherche").on("input", function() {
-
-        let recherche = $(this).val().toLowerCase();
-
-        $(".resultats-recherche a").each(function() {
-
-            let texte = $(this).text().toLowerCase();
-
-            if (texte.includes(recherche)) {
-                $(this).show();
-            } else {
-                $(this).hide();
-            }
-
-        });
-
-        $(".resultats-recherche").stop(true, true).slideDown(300);
-
-    });
-
-    // Fermer les résultats quand on clique ailleurs
-    $(document).click(function(event) {
-
-        if (!$(event.target).closest(".recherche-container").length) {
-            $(".resultats-recherche").slideUp(300);
-        }
-
-    });
-
-    // Vider la recherche après avoir cliqué sur un résultat
-    $(".resultats-recherche a").click(function() {
-
-        $("#recherche").val("");
-
-        $(".resultats-recherche a").show();
-
-        $(".resultats-recherche").slideUp(300);
-
-    });
-
-});
-
-const poster = document.getElementById("poster");
-
-const movieList = document.getElementById("movieList");
-
+// recherche d'info
 async function fetchPoster(titre) {
 
     const response = await fetch(
@@ -92,22 +26,90 @@ async function fetchPoster(titre) {
     return data;
 }
 
-async function loadPoster() {
+//search.html
+$(document).ready(async function() {
 
-    const films = [
+    for (let i = 0; i < 5; i++) {
+
+        const movieItem1 = document.createElement("div");
+        movieItem1.classList.add("movie-item");
+    }
+
+    // BARRE DE RECHERCHE
+    $(".resultats-recherche").hide();
+
+    // Afficher les résultats au clic
+    $("#recherche").focus(function() {
+        $(".resultats-recherche").stop(true, true).slideDown(300);
+    });
+
+    // Filtrer les résultats pendant la saisie
+
+    const recherche = await fetchPoster("input");
+
+    $("#recherche").on("input", function() {
+
+        let recherche = $(this).val().toLowerCase();
+
+        $(".resultats-recherche").each(function() {
+
+            let texte = $(this).text().toLowerCase();
+
+            if (texte.includes(recherche)) {
+                $(this).show();
+            } else {
+                $(this).hide();
+            }
+
+        });
+    });
+
+    // Fermer les résultats quand on clique ailleurs
+    $(document).click(function(event) {
+
+        if (!$(event.target).closest(".recherche-container").length) {
+            $(".resultats-recherche").slideUp(300);
+        }
+
+    });
+
+    // Vider la recherche après avoir cliqué sur un résultat
+    $(".resultats-recherche a").click(function() {
+
+        $("#recherche").val("");
+
+        $(".resultats-recherche").show();
+
+        $(".resultats-recherche").slideUp(300);
+
+    });
+
+});
+
+const poster = document.getElementById("poster");
+
+const movieList = document.getElementById("movieList");
+
+//index.html
+
+async function loadPoster(numList) {
+
+    const films = [[
         "Inception",
         "Titanic",
         "Avatar",
+    ],[
         "Interstellar",
         "Joker",
         "The Matrix",
         "Gladiator",
         "Shrek",
         "Batman",
-        "Toy Story"
+        "Deadpool",
+    ],
     ];
 
-    for (const film of films) {
+    for (const film of films[numList]) {
 
         const data = await fetchPoster(film);
 
@@ -123,6 +125,14 @@ async function loadPoster() {
             img.src = data.Poster;
             img.alt = "Poster de " + data.Title;
             img.width = 200;
+            
+            const lien = document.createElement("button");
+
+            lien.textContent = "Voir le film";
+
+            lien.addEventListener("click", function() {
+                changerPage("movie.html");
+            });
 
             const description = document.createElement("p");
             description.textContent = data.Plot;
@@ -130,13 +140,26 @@ async function loadPoster() {
             movieItem.appendChild(titre);
             movieItem.appendChild(img);
             movieItem.appendChild(description);
-
+            movieItem.appendChild(lien);
             movieList.appendChild(movieItem);
         }
     }
 }
 
-loadPoster();
+if (movieList) {
+    loadPoster(0);
+}
 
+const showMore = document.getElementById('more');
+
+if (showMore) {
+    showMore.addEventListener('click', function() {
+        loadPoster(1);
+        this.style.display = "none";
+    });
+}
 const monBouton = document.getElementById('sous-button');
-monBouton.addEventListener('click', changeThemeDark);
+
+if (monBouton) {
+    monBouton.addEventListener('click', changeThemeDark);
+}
