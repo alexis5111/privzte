@@ -9,7 +9,8 @@
 <script src="
 https://cdn.jsdelivr.net/npm/axios@1.21.1/dist/axios.min.js
 "></script>
-<script type="text/javascript" src="cinema.js" defer></script>
+<script type="module" src="general.js" defer></script>
+<script type="module" src="search.js" defer></script>
 <link rel="stylesheet" href="cinema.css" />
 
 <head>
@@ -44,22 +45,7 @@ https://cdn.jsdelivr.net/npm/axios@1.21.1/dist/axios.min.js
 
         <input type="text" id="recherche" placeholder="Rechercher un film...">
 
-        <div class="resultats-recherche">
-            <p></p>
-        </div>
+        <div class="resultats-recherche"></div>
 
     </div>
 
-    <!-- Filtre par catégorie -->
-    <select id="categorie">
-        <option value="">Toutes les catégories</option>
-        <option value="">action</option>
-        <option value="">comedie</option>
-        <option value="">horreur</option>
-    </select>
-
-    <!-- Tri par date -->
-    <select id="tri">
-        <option value="desc">Plus récent</option>
-        <option value="asc">Plus ancien</option>
-    </select>

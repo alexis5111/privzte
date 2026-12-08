@@ -21,23 +21,10 @@ section {
     color: black;
 }
 
-.movie-list {
-    display : flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    border: 2px;
-    border-radius: 2px;
-}
-
-
-.movie-list img {
-    padding: 10px;
-    justify-content: center;
-}
 
 .recherche-container {
     position: relative;
-    width: 300px;
+    width: 350px;
 }
 
 #recherche {
@@ -48,20 +35,40 @@ section {
 
 .resultats-recherche {
     position: absolute;
+    top: 100%;
+    left: 0;
     width: 100%;
+    max-height: 400px;
+    overflow-y: auto;
+    color: black;
     background: white;
     border: 1px solid #ccc;
-    z-index: 100;
-    color:black;
+    z-index: 1000;
 }
 
-.resultats-recherche a {
-    display: block;
-    padding: 12px;
-    text-decoration: none;
-    color: black;
+.movie-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #ddd;
 }
 
-.resultats-recherche a:hover {
-    background-color: #eee;
+.movie-item:hover {
+    background: #eee;
+}
+
+.movie-item img {
+    width: 60px;
+    height: 85px;
+    object-fit: cover;
+}
+
+.movie-item p {
+    font-weight: bold;
+}
+
+.movie-item span {
+    color: gray;
 }
