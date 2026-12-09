@@ -1,4 +1,4 @@
-import { fetchPosterIndex,changeThemeDark,changerPage } from "./general.js";
+import { changeThemeDark, changerPage } from "./general.js";
 
 // Récupérer plusieurs films depuis OMDb
 async function fetchPosterSearch(titre) {
@@ -18,21 +18,21 @@ async function fetchPosterSearch(titre) {
 }
 
 // BARRE DE RECHERCHE
-$(document).ready(function() {
+$(document).ready(function () {
 
     const panneau = $(".resultats-recherche");
 
     panneau.hide();
 
     // Afficher le panneau au clic
-    $("#recherche").on("focus", function() {
+    $("#recherche").on("focus", function () {
         panneau.stop(true, true).slideDown(300);
     });
 
     // Rechercher pendant la saisie
     let rechercheActuelle = 0;
 
-    $("#recherche").on("input", async function() {
+    $("#recherche").on("input", async function () {
 
         const titre = $(this).val().trim();
         const numeroRecherche = ++rechercheActuelle;
@@ -58,25 +58,36 @@ $(document).ready(function() {
         }
 
         // Afficher les films
-        
-        films.forEach(function(film) {
+
+        films.forEach(function (film) {
 
             const movieItem = $("<div>").addClass("movie-item");
 
             const poster = $("<img>")
-               if (film.Poster !== "N/A") {
-                    poster.attr("src", film.Poster);
-                } else {
-                    poster.attr("src", "https://placehold.co/100x150?text=No+Poster");
-                }
+            if (film.Poster !== "N/A") {
+                poster.attr("src", film.Poster);
+            } else {
+                poster.attr("src", "https://placehold.co/100x150?text=No+Poster");
+            }
             const titreFilm = $("<p>").text(film.Title);
 
             const annee = $("<span>").text(film.Year);
 
-            const lien = $("<button>").text("Voir le film");
+            const lien = document.createElement("button");
 
-            lien.on("click", function() {
-                changerPage("movie.html");
+            lien.textContent = "Voir le film";
+            lien.addEventListener("click", function () {
+
+                console.log("Film sélectionné :", film);
+                console.log("Identifiant IMDb :", film.imdbID);
+
+                if (!film.imdbID) {
+                    console.log("Erreur : identifiant IMDb introuvable");
+                    return;
+                }
+
+                window.location.href = "movie.html?id=" + film.imdbID;
+
             });
 
             movieItem.append(poster, titreFilm, annee, lien);
@@ -89,7 +100,7 @@ $(document).ready(function() {
 
 
     // Fermer le panneau quand on clique ailleurs
-    $(document).on("click", function(event) {
+    $(document).on("click", function (event) {
 
         if (!$(event.target).closest(".recherche-container").length) {
             panneau.slideUp(300);

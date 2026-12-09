@@ -1,4 +1,4 @@
-import { fetchPosterIndex,changeThemeDark,changerPage } from "./general.js";
+import { fetchPosterIndex, changeThemeDark, changerPage } from "./general.js";
 //index.html
 
 async function loadPoster(numList) {
@@ -39,10 +39,20 @@ async function loadPoster(numList) {
             const lien = document.createElement("button");
             lien.textContent = "Voir le film";
 
-            lien.addEventListener("click", function() {
-                changerPage("movie.html");
+            lien.addEventListener("click", function () {
+
+                console.log("Film sélectionné :", data);
+                console.log("Identifiant IMDb :", data.imdbID);
+
+                if (!data.imdbID) {
+                    console.log("Erreur : identifiant IMDb introuvable");
+                    return;
+                }
+
+                window.location.href = "movie.html?id=" + data.imdbID;
+
             });
-            lien.addEventListener("click", function() {
+            lien.addEventListener("click", function () {
                 fetchPosterSearch(data.Poster);
             });
 
@@ -66,7 +76,7 @@ if (movieList) {
 const showMore = document.getElementById("more");
 
 if (showMore) {
-    showMore.addEventListener("click", function() {
+    showMore.addEventListener("click", function () {
         loadPoster(1);
         this.style.display = "none";
     });

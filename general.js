@@ -28,3 +28,25 @@ export async function fetchPosterIndex(titre) {
     return data;
 }
 
+// recherche d'info par ID
+export async function fetchPosterById(id) {
+
+    const response = await fetch(
+        `https://www.omdbapi.com/?apikey=a0fbb01&i=${encodeURIComponent(id)}&plot=full`
+    );
+
+    const data = await response.json();
+
+    if (data.Response === "False") {
+        console.log("Erreur OMDb :", data.Error);
+        return null;
+    }
+
+    return data;
+}
+
+const monBouton = document.getElementById('sous-button');
+
+if (monBouton) {
+    monBouton.addEventListener('click', changeThemeDark);
+}
