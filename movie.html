@@ -23,31 +23,38 @@ https://cdn.jsdelivr.net/npm/axios@1.21.1/dist/axios.min.js
             <button onclick="changerPage('search.html')">Recherche</button>
         </section>
         <section class="menu">
-            <button class="button">
-                <p>changer le theme</p>
-            </button>
             <div id="sous-button">
                 <button>mode clair</button>
             </div>
         </section>
     </header>
-    <h1 id="titre"></h1>
+    <h1>Film Details</h1>
+    <main class="grid">
+        
+        <div id="film-details">
+            <h1 id="titre"></h1>
 
-    <div class="film-container">
+        <div class="film-container">
 
-        <img id="poster" src="" alt="Affiche du film">
+            <img id="poster" src="" alt="Affiche du film">
 
-        <div class="film-infos">
-            <p id="annee"></p>
-            <p id="genre"></p>
-            <p id="realisateur"></p>
-            <p id="acteurs"></p>
-            <p id="duree"></p>
-            <p id="synopsis"></p>
-            <p id="note"></p>
+            <div class="film-infos">
+                <ul>
+                    <li id="annee"></li>
+                    <li id="genre"></li>
+                    <li id="realisateur"></li>
+                    <li id="acteurs"></li>
+                    <li id="duree"></li>
+                    <li id="note"></li>
+                </ul>
+                
+            </div>
+            <div class="film-synopsis">
+                <h2>Synopsis</h2>
+                <p id="synopsis"></p>
         </div>
-
-    </div>
+        </div>
+        
 </body>
 
 </html>

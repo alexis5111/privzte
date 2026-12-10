@@ -1,18 +1,86 @@
+.film-container {
+    display: grid;
+    grid-template-columns: 25%;
+    grid-template-rows: auto;
+    gap: 20px;
+    padding: 20px;
+}
+
+.film-container img {
+    width: 50%;
+    height: auto;
+    object-fit: cover;
+    grid-column: 1 / 3;
+}
+
+.film-info {
+    grid-row: 1 / 3;
+    grid-column: 4 / 5;
+    padding: 20px;
+}
+
+li {
+    text-align: left;
+    list-style-type: none;
+    margin: 10px;
+}
+
+.film-synopsis {
+    grid-row: 3 / 4;
+    grid-column: 1 / 4;
+    padding: 20px;
+}
+
+.movie-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 20px;
+    margin: 20px;
+}
+
+.movie-list div {
+    text-align: center;
+    border: 5px solid #ccc;
+    border-radius: 15px;
+}
+
+.movie-list img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.movie-list div:hover {
+    background-color: brown;
+    color: black;
+    transition: 0.5s;
+}
+
 body {
     text-align: center;
     background-color: black;
     color:white;
+    font-family: math;
 }
 
 header {
     display: flex;
-    background-color: gray;
+    background-color: #d1d2d4;
     color: white;
     justify-content: space-around;
 }
 
 section {
     width: 100%;
+}
+
+button {
+    padding: 10px;
+    color: black;
+    border: 2px solid black;
+    border-radius: 5px;
 }
 
 .mode-clair {
